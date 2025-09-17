@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Faster - استعلام عن القروض</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #2a9d8f;
+            --accent: #e9c46a;
+            --dark: #264653;
+            --light: #f4f1de;
+            --success: #2a9d8f;
+            --warning: #f4a261;
+            --danger: #e76f51;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* الشريط المتحرك */
+        .marquee {
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            padding: 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* الهيدر والشعار */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px var(--accent), 0 0 25px var(--accent);
+            color: white;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent); }
+            to { text-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary), 0 0 40px var(--primary); }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        /* استعلام العميل */
+        .inquiry-section {
+            background: rgba(38, 70, 83, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(233, 196, 106, 0.5);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--light);
+        }
+
+        input {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(233, 196, 106, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0); }
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff8535;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* نتائج الاستعلام */
+        .result-section {
+            display: none;
+            background: rgba(38, 70, 83, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .customer-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .data-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .data-label {
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .data-value {
+            color: white;
+        }
+
+        /* قسم التعليمات */
+        .instructions {
+            background: rgba(38, 70, 83, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+        }
+
+        .instruction-steps {
+            margin-top: 20px;
+        }
+
+        .step {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            border-right: 5px solid var(--accent);
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* العدادات التنازلية */
+        .countdown {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(233, 196, 106, 0.5);
+        }
+
+        /* الضمانات */
+        .guarantees {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .guarantee-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .guarantee-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .guarantee-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid var(--accent);
+        }
+
+        .whatsapp-contact {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .whatsapp-contact:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* تأثيرات الأزرار */
+        .btn-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* رسائل التنبيه */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .alert-success {
+            background: rgba(42, 157, 143, 0.3);
+            border: 2px solid var(--success);
+            color: var(--light);
+        }
+
+        .alert-warning {
+            background: rgba(244, 162, 97, 0.3);
+            border: 2px solid var(--warning);
+            color: var(--light);
+        }
+
+        .alert-danger {
+            background: rgba(231, 111, 81, 0.3);
+            border: 2px solid var(--danger);
+            color: var(--light);
+        }
+
+        /* responsive design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .customer-data {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="marquee">
+        <div class="marquee-content">
+            <div class="marquee-item">أمان • ثقة • مصداقية</div>
+            <div class="marquee-item">لا توجد رسوم خفية</div>
+            <div class="marquee-item">استلم قرضك في 120 دقيقة</div>
+            <div class="marquee-item">بدون تحويل أي أموال لأي شخص</div>
+            <div class="marquee-item">ربط المحفظة إلكترونيًا</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">Cash Faster</div>
+            <div class="tagline">الطريق الأسرع للحصول على قرضك</div>
+        </header>
+
+        <section class="inquiry-section">
+            <h2 class="section-title">استعلم عن حالة طلبك الآن</h2>
+            <div class="input-group">
+                <label for="nationalId">أدخل الرقم القومي (14 رقمًا)</label>
+                <input type="text" id="nationalId" placeholder="أدخل الرقم القومي المسجل" maxlength="14">
+            </div>
+            <button class="btn btn-primary btn-glow" onclick="checkCustomer()">
+                استعلم الآن <i class="fas fa-search"></i>
+            </button>
+        </section>
+
+        <section class="result-section" id="resultSection">
+            <h2 class="section-title">نتيجة الاستعلام</h2>
+            <div class="alert alert-success" id="approvalAlert">
+                <i class="fas fa-check-circle"></i> تم الموافقة على طلبك! يرجى ربط محفظتك لاستلام القرض
+            </div>
+            
+            <h3 style="color: var(--accent); margin: 20px 0;">بيانات العميل</h3>
+            <div class="customer-data" id="customerData">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+            
+            <div class="alert alert-warning" id="countdownAlert">
+                <i class="fas fa-exclamation-circle"></i> يجب ربط محفظتك خلال <span id="countdownTimer">20:00</span> لتتم عملية التحويل
+            </div>
+            
+            <button class="btn btn-primary btn-glow" onclick="showInstructions()">
+                اتبع التعليمات لربط المحفظة <i class="fas fa-wallet"></i>
+            </button>
+        </section>
+
+        <section class="instructions" id="instructions" style="display: none;">
+            <h2 class="section-title">تعليمات ربط المحفظة الإلكترونية</h2>
+            <div class="instruction-steps">
+                <div class="step">
+                    <div class="step-title">خطوة 1: تحديد نوع المحفظة</div>
+                    <div class="step-content">حدد نوع محفظتك من الخيارات أدناه واتبع التعليمات الخاصة بها</div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">خطوة 2: فودافون كاش</div>
+                    <div class="step-content">
+                        <p>اتصل بـ <code>#100*9*</code> وحدد مبلغ القرض على دفعات</p>
+                        <p>المحافظ الأحدث من 3 أشهر: كل تأكيد ب 10,000 جنيه</p>
+                        <p>المحافظ الأقدم من 3 أشهر: كل تأكيد ب 30,000 جنيه</p>
+                        <p>رسوم التأكيد: 5 جنيه لصالح فودافون كاش</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">خطوة 3: اتصالات كاش</div>
+                    <div class="step-content">
+                        <p>اتصل بـ <code>#6*777*</code> وحدد مبلغ القرض على دفعات</p>
+                        <p>المحافظ الأحدث من 3 أشهر: كل تأكيد ب 10,000 جنيه</p>
+                        <p>المحافظ الأقدر من 3 أشهر: كل تأكيد ب 30,000 جنيه</p>
+                        <p>رسوم التأكيد: 5 جنيه لصالح اتصالات كاش</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">خطوة 4: إرسال التأكيدات</div>
+                    <div class="step-content">
+                        <p>أرسل لقطات الشاشة (سكرينات) للتأكيدات إلى قسم التحويلات المالية عبر الرابط:</p>
+                        <a href="https://survey.porsline.com/s/pVAS5n2F" class="btn btn-primary" style="margin-top: 10px;">
+                            إرسال التأكيدات <i class="fas fa-paper-plane"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">خطوة 5: استلام القرض</div>
+                    <div class="step-content">
+                        <p>بعد إكمال الخطوات السابقة، سوف يتم تحويل القرض إلى محفظتك خلال 120 دقيقة كحد أقصى</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="countdown" id="instructionCountdown">20:00</div>
+            
+            <div class="alert alert-success">
+                <i class="fas fa-info-circle"></i> ملاحظة: لا يوجد دفع أو تحويل أي رسوم أو مصاريف نهائياً. كل الخطوات تتم بنفسك وبدون تدخل أحد.
+            </div>
+        </section>
+
+        <div class="guarantees">
+            <div class="guarantee-item">
+                <div class="guarantee-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>أمان تام</h3>
+                <p>بياناتك محمية بأعلى معايير الأمان</p>
+            </div>
+            <div class="guarantee-item">
+                <div class="guarantee-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <h3>لا توجد رسوم</h3>
+                <p>لا توجد رسوم خفية أو مدفوعات مسبقة</p>
+            </div>
+            <div class="guarantee-item">
+                <div class="guarantee-icon"><i class="fas fa-bolt"></i></div>
+                <h3>سرعة في التنفيذ</h3>
+                <p>استلم قرضك في خلال 120 دقيقة</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>للتواصل والدعم الفني:</p>
+            <a href="https://wa.me/201289605404" class="whatsapp-contact">
+                <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+            </a>
+            <p style="margin-top: 20px;">© 2023 Cash Faster. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات العملاء من ملف CSV
+        const customers = [
+            {
+                nationalId: "12345678912345",
+                name: "نانم",
+                address: "ىةة",
+                birthDate: "1997/01/22",
+                gender: "أنثى",
+                status: "انسه",
+                loanAmount: "200.000 على 60 شهر 4.440 قسط",
+                walletType: "لا وسأقوم بفتح واحدة منهم بعد الموافقة",
+                walletNumber: "25565555",
+                income: "من 9100 إلى 12000",
+                job: "ربة منزل",
+                guarantor: "اهلا",
+                guarantorRelation: "عم",
+                phone: "86635666"
+            },
+            {
+                nationalId: "29403218800277",
+                name: "عبدالله بكر متولى منصور ",
+                address: "10 شارع عبد السلام عزبةالعرب مدينة نصر القاهرة ",
+                birthDate: "1994/03/21",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "30.000 على 12 شهر 3.325 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01105272615",
+                income: "من 9100 إلى 12000",
+                job: "عمل حر",
+                guarantor: "بكر متولى خالد عبدالرحمن ",
+                guarantorRelation: "بن العم",
+                phone: "01105272615"
+            },
+            {
+                nationalId: "27311170201474",
+                name: "اسامه مختار سلطان سيد ",
+                address: "الاسكندريه العامريه أمام مرسيدس نجع أبو رجيعه ك26 ",
+                birthDate: "1973/11/17",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "150.000 على 48 شهر 4.205 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01142281922",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "منى شهيوي علي الديب ",
+                guarantorRelation: "زوجة",
+                phone: "01091144127"
+            },
+            {
+                nationalId: "27906142102219",
+                name: "عبدالله شعبان احمد خليفه ",
+                address: "21شارع سعد خطاب الهرم الجيزه ",
+                birthDate: "1979/06/14",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "200.000 على 60 شهر 4.440 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01014514648",
+                income: "من 9100 إلى 12000",
+                job: "لدى مشروع قائم",
+                guarantor: "فاطمه عبد الحليم حلمى ",
+                guarantorRelation: "زوجة",
+                phone: "01555487299"
+            },
+            {
+                nationalId: "27708151900555",
+                name: "سامر محمد محمد هاشم ",
+                address: "محافظه الشرقيه مركز ابو حماد مدينه القرين ",
+                birthDate: "1977/08/15",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "30.000 على 12 شهر 3.325 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01030076896",
+                income: "من 9100 إلى 12000",
+                job: "موظف حكومي",
+                guarantor: "دعاء محمد عبد المعطى الباز",
+                guarantorRelation: "زوجة",
+                phone: "01029383744"
+            },
+            {
+                nationalId: "28709010101691",
+                name: "ابراهيم طه ابراهيم محمد ",
+                address: "13ش حمدي تمام شارع العروبه القوميه العربيه امبابه ",
+                birthDate: "1987/09/01",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "60.000 على 24 شهر 3.085 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01062575626",
+                income: "من 9100 إلى 12000",
+                job: "عمل حر",
+                guarantor: "سلوي عبدالفتاح محمد عبدالكريم ",
+                guarantorRelation: "زوجة",
+                phone: "01126958826"
+            },
+            {
+                nationalId: "30103100104057",
+                name: "سيف الدين مدحت ابراهيم ",
+                address: "الجيزه ارض أرض اللواء ",
+                birthDate: "2001/03/10",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "30.000 على 12 شهر 3.325 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01111994178",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "مدحت ابراهيم غازى ",
+                guarantorRelation: "اب",
+                phone: "01111994178"
+            },
+            {
+                nationalId: "27901160100051",
+                name: "سامح احمد محمد احمد ",
+                address: "112الحي الأول مج 2 شارع 4 ثالث 6اكتوبر ",
+                birthDate: "1979/01/16",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "100.000 على 32 شهر 4.157 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01155462080",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "مها مصطفي شحاته ",
+                guarantorRelation: "زوجة",
+                phone: "01155462080"
+            },
+            {
+                nationalId: "27009230103037",
+                name: "عصام مصطفى على احمد ",
+                address: "القاهره عين شمس ١٤",
+                birthDate: "1970/09/23",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "130.000 على 42 شهر 4.400 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01091414276",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "على مصطفى على احمد ",
+                guarantorRelation: "اخ",
+                phone: "01091414276"
+            },
+            {
+                nationalId: "27212102400274",
+                name: "احمد خلف عيد عبد الحكيم ",
+                address: "الغردقة الدهار حي الزراعة عقار61 ",
+                birthDate: "1972/12/10",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "200.000 على 60 شهر 4.440 قسط",
+                walletType: "لا وسأقوم بفتح واحدة منهم بعد الموافقة",
+                walletNumber: "01020827898",
+                income: "من 9100 إلى 12000",
+                job: "موظف حكومي",
+                guarantor: "بوسي طه فتحي عبد الغني الزوجة ",
+                guarantorRelation: "زوجة",
+                phone: "01020827898"
+            },
+            {
+                nationalId: "27303150100539",
+                name: "سمير توفيق عبدالعزيز ",
+                address: "،9شارع عبدالله بن طاهر قلعه الكبش السيده زينب ",
+                birthDate: "1973/03/15",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "200.000 على 60 شهر 4.440 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01124284695",
+                income: "من 9100 إلى 12000",
+                job: "موظف حكومي",
+                guarantor: "محمد سمير توفيق ",
+                guarantorRelation: "ابن",
+                phone: "01009073566"
+            },
+            {
+                nationalId: "28508170201395",
+                name: "محمد محمود نصر الدين محمود ",
+                address: "الاسكندريه كرموز ابو ربيع رقم17",
+                birthDate: "1985/08/17",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "190.000 على 60 شهر 4.215 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01020900337",
+                income: "من 9100 إلى 12000",
+                job: "موظف حكومي",
+                guarantor: "شيماء نبيل حسن حسنين ",
+                guarantorRelation: "زوجة",
+                phone: "01207095930"
+            },
+            {
+                nationalId: "27509132200353",
+                name: "رمضان احمد سيد محمد ",
+                address: "الجيزه الهرم المريوطيه 7شارع مكه المجزر الالي المريوطيه الهرم ",
+                birthDate: "1975/09/13",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "100.000 على 32 شهر 4.157 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01102333420",
+                income: "من 7100 إلى 9000",
+                job: "موظف حكومي",
+                guarantor: "رافت رمضان احمد سيد ",
+                guarantorRelation: "ابن",
+                phone: "01117660075"
+            },
+            {
+                nationalId: "29809040200773",
+                name: "محمود احمد مصطفى كمال محمد ",
+                address: "الاسكندريه العصافره قبلى 30شارع الشيخ محمد فخر الدين ",
+                birthDate: "1998/09/04",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "120.000 على 38 شهر 4.235 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01003431751",
+                income: "من 7100 إلى 9000",
+                job: "موظف قطاع خاص",
+                guarantor: "احمد مصطفى كمال محمد ",
+                guarantorRelation: "اب",
+                phone: "01278193133"
+            },
+            {
+                nationalId: "28107161600916",
+                name: "عمرو احمد ابراهيم فرغلي البية",
+                address: "ش المهداوي من ش النبوي المهندس ثان المنتزه",
+                birthDate: "1981/09/16",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "200.000 على 60 شهر 4.440 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01067869883",
+                income: "من 9100 إلى 12000",
+                job: "موظف حكومي",
+                guarantor: "حسام الدين احمد ابراهيم فرغلي",
+                guarantorRelation: "اخ",
+                phone: "01000614686"
+            },
+            {
+                nationalId: "28006250106479",
+                name: "ايمن فرج ابراهيم محمد ",
+                address: "المنيل مصر القديمه ٢٣ شارع قلعة الروضه ",
+                birthDate: "1980/06/25",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "50.000 على 24 شهر 3.025 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01113032973",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "سعاد حامد محمد محمد",
+                guarantorRelation: "ام",
+                phone: "01113032973"
+            },
+            {
+                nationalId: "28107081201476",
+                name: "وليد حامد سيد احمد احمد ",
+                address: "القاهرة من البساتين 9 شارع السلام من مزرعة البط ",
+                birthDate: "1981/07/08",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "50.000 على 24 شهر 3.025 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01011785027",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "هبه هشام محمد عبد العظيم ",
+                guarantorRelation: "زوجة",
+                phone: "01145030905"
+            },
+            {
+                nationalId: "28701012206317",
+                name: "سعيد ابراهيم الدسوقي أمين محمود ",
+                address: "مدينة الواسطى  شارع احمد عرابى منزل رقم ٢",
+                birthDate: "1987/01/01",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "100.000 على 32 شهر 4.157 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01009241174",
+                income: "من 7100 إلى 9000",
+                job: "موظف حكومي",
+                guarantor: "كريم ابراهيم الدسوقي أمين محمود ",
+                guarantorRelation: "اخ",
+                phone: "01000456166"
+            },
+            {
+                nationalId: "27809221601691",
+                name: "السيد الزغبي السيد ",
+                address: "المحله الكبرى ",
+                birthDate: "2025/09/22",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "30.000 على 12 شهر 3.325 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01276248389",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "السيد الزغبي السيد السيد ",
+                guarantorRelation: "اخ",
+                phone: "01276248389"
+            },
+            {
+                nationalId: "27307241701735",
+                name: "إبراهيم عبد الرازق محمد عبد الرازاق",
+                address: "مساكن القاهرة /1500مدينة النهضة السلام تاني عمارة /18 مدخل 2 شقة 9 القاهرة ",
+                birthDate: "1973/07/24",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "40.000 على 18 شهر 2.965 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01145874744",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "فاطمة مصحف مجاهد الحصري",
+                guarantorRelation: "ام",
+                phone: "01145874744"
+            },
+            {
+                nationalId: "27505051400891",
+                name: "محمد عبد الحافظ محمد السيد",
+                address: "7شارع الأمير شبرا الخيمة شبرا المحطة قليوبية اول",
+                birthDate: "1975/05/05",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "35.000 على 12 شهر 3.875 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01066044152",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "رانيا اسماعيل محمد زاهر",
+                guarantorRelation: "زوجة",
+                phone: "01221491319"
+            },
+            {
+                nationalId: "28805021700171",
+                name: "محمود محمد الصادق الشافعي الصادق ",
+                address: "مليج شبين الكوم المنوفية ",
+                birthDate: "1988/05/02",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "60.000 على 24 شهر 3.085 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01207521545",
+                income: "من 9100 إلى 12000",
+                job: "مسوق الكترونى",
+                guarantor: "أحمد محمد الصادق الشافعي ",
+                guarantorRelation: "اخ",
+                phone: "01207521545"
+            },
+            {
+                nationalId: "29711022200171",
+                name: "عماد مصطفي عبدالوهاب حسين ",
+                address: "محافظة بني سويف مركز سمسطا قرية مازوره شارع المستشفى منزل ٩ ",
+                birthDate: "1997/11/02",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "100.000 على 32 شهر 4.157 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01118681090",
+                income: "من 9100 إلى 12000",
+                job: "لدى مشروع قائم",
+                guarantor: "محمود حسني عباس محمد ",
+                guarantorRelation: "اخ",
+                phone: "01118681090"
+            },
+            {
+                nationalId: "28511231302361",
+                name: "ناهد محمد صابر محمد محبوب ",
+                address: "مدينه بلبيس الشرقيه المنطقه قريه العدليه ",
+                birthDate: "2025/09/23",
+                gender: "أنثى",
+                status: "متزوجة",
+                loanAmount: "200.000 على 60 شهر 4.440 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01016049554",
+                income: "من 5100 الى 7000",
+                job: "عمل حر",
+                guarantor: "محمد محمود رشيد داود",
+                guarantorRelation: "زوجة",
+                phone: "01276124241"
+            },
+            {
+                nationalId: "28509101603941",
+                name: "اميرة محروس شنودة يوسف",
+                address: "الدقهلية ميت غمر كفر 3",
+                birthDate: "1985/10/09",
+                gender: "أنثى",
+                status: "متزوجة",
+                loanAmount: "100.000 على 32 شهر 4.157 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01015386945",
+                income: "من 5100 الى 7000",
+                job: "عمل حر",
+                guarantor: "مريم سعد مخائيل",
+                guarantorRelation: "ابنة العم",
+                phone: "01203652155"
+            },
+            {
+                nationalId: "27602180100476",
+                name: "محمد سالم محمد عنتر",
+                address: "الدور السادس 58 شارع الازهر متفرع من جمال عبد الناصر جسر السويس القاهرة",
+                birthDate: "1976/02/18",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "150.000 على 48 شهر 4.205 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01114044767",
+                income: "من 9100 إلى 12000",
+                job: "موظف قطاع خاص",
+                guarantor: "محمد براني محمد براني ",
+                guarantorRelation: "اب",
+                phone: "01114044767"
+            },
+            {
+                nationalId: "28610111401134",
+                name: "أشرف محي شاكر سمعي ",
+                address: "ش حسني بيجام ",
+                birthDate: "1986/10/11",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "150.000 على 48 شهر 4.205 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01024238262",
+                income: "من 9100 إلى 12000",
+                job: "عمل حر",
+                guarantor: "ماريان محي شاكر سمعي ",
+                guarantorRelation: "اخت",
+                phone: "01024238262"
+            },
+            {
+                nationalId: "29209302702638",
+                name: "رمضان حسين احمد محمد ",
+                address: "نجع حمادي -ابوعموري-البطحة ",
+                birthDate: "1992/09/30",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "45.000 على 18 شهر 3.325 قسط",
+                walletType: "نعم فودافون كاش",
+                walletNumber: "01033180524",
+                income: "من 9100 إلى 12000",
+                job: "مهنى",
+                guarantor: "مني محمود اسماعيل محمد عيد",
+                guarantorRelation: "بن العم",
+                phone: "01102706883"
+            },
+            {
+                nationalId: "30101022602859",
+                name: "حسن حسني احمد ",
+                address: "الجيزة اللبيني هرم أمام أولاد مطعم المجد الدمشقي ",
+                birthDate: "2001/01/02",
+                gender: "رجل",
+                status: "اعزب",
+                loanAmount: "150.000 على 48 شهر 4.205 قسط",
+                walletType: "لا وسأقوم بفتح واحدة منهم بعد الموافقة",
+                walletNumber: "01016374844",
+                income: "من 9100 إلى 12000",
+                job: "لدى مشروع قائم",
+                guarantor: "حسني احمد محمود شحاته",
+                guarantorRelation: "اب",
+                phone: "01069450358"
+            },
+            {
+                nationalId: "27901011819515",
+                name: "صبري عبد المقصود سعد غازي ",
+                address: "البحيرة كفر الدوار قرية كوم الطرفاية ",
+                birthDate: "1979/01/01",
+                gender: "رجل",
+                status: "متزوج",
+                loanAmount: "85.000 على 30 شهر 3.775 قسط",
+                walletType: "نعم اتصالات كاش",
+                walletNumber: "01101877415",
+                income: "من 9100 إلى 12000",
+                job: "موظف حكومي",
+                guarantor: "أمال صلاح عبد الغفار قناوي ",
+                guarantorRelation: "زوجة",
+                phone: "01283499292"
+            }
+        ];
+
+        // دالة البحث عن العميل
+        function checkCustomer() {
+            const nationalId = document.getElementById('nationalId').value;
+            
+            if (nationalId.length !== 14) {
+                alert('الرقم القومي يجب أن يتكون من 14 رقمًا');
+                return;
+            }
+            
+            const customer = customers.find(c => c.nationalId === nationalId);
+            
+            if (customer) {
+                displayCustomerData(customer);
+                document.getElementById('resultSection').style.display = 'block';
+                document.getElementById('approvalAlert').style.display = 'block';
+                document.getElementById('countdownAlert').style.display = 'block';
+                startCountdown(20, 'countdownTimer');
+            } else {
+                document.getElementById('resultSection').style.display = 'block';
+                document.getElementById('approvalAlert').style.display = 'none';
+                document.getElementById('countdownAlert').style.display = 'none';
+                document.getElementById('customerData').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle"></i> لم يتم العثور على بيانات للرقم القومي المدخل. يرجى التأكد من الرقم والمحاولة مرة أخرى.
+                    </div>
+                `;
+            }
+        }
+
+        // دالة عرض بيانات العميل
+        function displayCustomerData(customer) {
+            const customerDataDiv = document.getElementById('customerData');
+            customerDataDiv.innerHTML = `
+                <div class="data-item">
+                    <div class="data-label">الاسم الكامل</div>
+                    <div class="data-value">${customer.name}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">العنوان</div>
+                    <div class="data-value">${customer.address}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">تاريخ الميلاد</div>
+                    <div class="data-value">${customer.birthDate}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">الجنس</div>
+                    <div class="data-value">${customer.gender}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">الحالة الاجتماعية</div>
+                    <div class="data-value">${customer.status}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">الدخل الشهري</div>
+                    <div class="data-value">${customer.income}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">الوظيفة</div>
+                    <div class="data-value">${customer.job}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">مبلغ القرض</div>
+                    <div class="data-value">${customer.loanAmount}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">نوع المحفظة</div>
+                    <div class="data-value">${customer.walletType}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">رقم المحفظة</div>
+                    <div class="data-value">${customer.walletNumber}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">الضامن</div>
+                    <div class="data-value">${customer.guarantor}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">صلة القرابة بالضامن</div>
+                    <div class="data-value">${customer.guarantorRelation}</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">رقم الهاتف</div>
+                    <div class="data-value">${customer.phone}</div>
+                </div>
+            `;
+        }
+
+        // دالة عرض التعليمات
+        function showInstructions() {
+            document.getElementById('instructions').style.display = 'block';
+            startCountdown(20, 'instructionCountdown');
+        }
+
+        // دالة العد التنازلي
+        function startCountdown(minutes, elementId) {
+            let seconds = minutes * 60;
+            const countdownElement = document.getElementById(elementId);
+            
+            const countdownInterval = setInterval(() => {
+                seconds--;
+                
+                if (seconds < 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.textContent = "00:00";
+                    alert("انتهى وقت الربط! يرجى المحاولة مرة أخرى");
+                    return;
+                }
+                
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                
+                countdownElement.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // إضافة تأثيرات عند التمرير
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const backgroundPosition = `center ${scrolled * 0.5}px`;
+            document.body.style.backgroundPosition = backgroundPosition;
+        });
+
+        // السماح بالبحث عند الضغط على Enter
+        document.getElementById('nationalId').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkCustomer();
+            }
+        });
+    </script>
+</body>
+</html>
+
